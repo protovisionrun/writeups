@@ -16,6 +16,7 @@ Analyses of real program executions. Each one is made from a **single recording*
 | [A packed launcher that talks to Steam](https://github.com/protovisionrun/writeups/blob/main/steam-launcher/README.md) | Packer, integrity, private IPC | XTEA and CRC packer stub, RSA-signed SHA-1 integrity check, Winsock provider hook, the client side of Steam's private channel |
 | [Aegis crackme under Themida](https://github.com/protovisionrun/writeups/blob/main/aegis-themida/README.md) | Challenge | Threaded-code VM with a 657-entry handler table, 17-opcode licence checker |
 | [Aegis crackme under VMProtect](https://github.com/protovisionrun/writeups/blob/main/aegis-vmprotect/README.md) | Challenge | Loader VM, inner VM, LZMA restore, Feistel checker |
+| [al-khaser, run under ProtoTTD](https://github.com/protovisionrun/writeups/blob/main/al-khaser/README.md) | Detectability, open-source test suite | Native vs. traced comparison of [al-khaser](https://github.com/LordNoteworthy/al-khaser)'s anti-debug, injection and timing checks: a tracer bug found and fixed, and what still detects the tracer |
 
 The two Aegis write-ups are about a public crackme: [aegis-crackme](https://github.com/AntoineBlaud/aegis-crackme).
 
