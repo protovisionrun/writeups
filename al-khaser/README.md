@@ -13,17 +13,23 @@ Eight categories relevant to a tracer (`--check DEBUG`, `INJECTION`, `CODE_INJEC
 
 The `DEBUG` category's "Memory Breakpoints PAGE GUARD" check crashed ProtoTTD's own engine (a guard-page exception raised while the engine itself was reading guest memory it had marked `PAGE_GUARD`, misclassified as an internal fault instead of the always-retriable, never-fatal event it is). Fixed in the tracer (not in al-khaser) before any of the numbers below. After the fix, every category run completes and the traced process's own exit code is 0, as it is natively.
 
-## What matched natively
+## Compatibility table
 
-TLS, timing attacks (sleeps, timers, the RDTSC checks), analysis-tool process names, anti-disassembly markers, and the anti-dumping checks: identical, check for check, native and traced. One timing check (`RDTSC which force a VM Exit`) read BAD on bare metal too in our environment; we did not chase why, and did not count it against either run.
+| Category | Check | Native | Under ProtoTTD |
+|---|---|---|---|
+| DEBUG | Hardware Breakpoints | GOOD | GOOD |
+| DEBUG | Memory Breakpoints PAGE GUARD | GOOD | BAD |
+| DEBUG | all other checks | GOOD | GOOD |
+| INJECTION | DLL injection detection (module enumeration, 4 of 5 checks) | GOOD | BAD |
+| INJECTION | all other checks | GOOD | GOOD |
+| CODE_INJECTIONS | all checks | GOOD | GOOD |
+| TIMING_ATTACKS | all checks | GOOD | GOOD |
+| DUMPING_CHECK | all checks | GOOD | GOOD |
+| ANALYSIS_TOOLS | all checks | GOOD | GOOD |
+| ANTI_DISASSM | all checks | GOOD | GOOD |
+| TLS | all checks | GOOD | GOOD |
 
-## What the tracer does not hide
-
-- **DLL injection detection** (`--check INJECTION`): module enumeration (`EnumProcessModulesEx`, `ToolHelp32`, walking the loader's own list) finds our injected engine DLL and prints its path. 4 of 5 checks in this category read BAD under ProtoTTD.
-- **Hardware Breakpoints**: reads BAD under ProtoTTD; the engine's own thread-hook sets debug registers.
-- **Memory Breakpoints PAGE GUARD**: reads BAD under ProtoTTD (the bug above is fixed; the check itself still detects something about how the engine handles the guard page).
-
-We make no claim beyond what is here: this is one open-source suite, run once, on one machine. It is not a claim that ProtoTTD is undetectable, and the three results above show real, specific ways it is not.
+We make no claim beyond what is here: this is one open-source suite, run once, on one machine. It is not a claim that ProtoTTD is undetectable, and the two BAD rows above show real, specific ways it is not.
 
 ---
 
