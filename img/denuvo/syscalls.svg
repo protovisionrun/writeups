@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 382' width='960' height='382' role='img' aria-label='How protected code reaches the kernel without the ntdll exports'>
+<defs><marker id='a0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#93a4bf'/></marker><marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#38bdf8'/></marker><marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#fbbf24'/></marker><marker id='a3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#34d399'/></marker><marker id='a4' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#f87171'/></marker></defs>
+<rect width='960' height='382' rx='14' fill='#0b1220'/>
+<rect x='24' y='20' width='5' height='22' rx='2' fill='#38bdf8'/>
+<text x='40' y='38' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf7'>Direct system calls</text>
+<line x1='24' y1='52' x2='936' y2='52' stroke='#2b3a55'/>
+<g transform='translate(0,52)'>
+<rect x='25' y='30' width='250' height='110' rx='10' fill='#131c2e' stroke='#38bdf8' stroke-width='1.5'/>
+<text x='150.0' y='64.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Clean copies from disk</text>
+<text x='150.0' y='83.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>ntdll.dll, win32u.dll</text>
+<text x='150.0' y='100.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>mapped as a section</text>
+<text x='150.0' y='117.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>read: mov eax, N</text>
+<rect x='355' y='30' width='250' height='110' rx='10' fill='#131c2e' stroke='#fbbf24' stroke-width='1.5'/>
+<text x='480.0' y='73.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Protected code</text>
+<text x='480.0' y='92.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>rax = service number</text>
+<text x='480.0' y='109.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>r10 rdx r8 r9 = arguments</text>
+<rect x='685' y='30' width='250' height='110' rx='10' fill='#131c2e' stroke='#34d399' stroke-width='1.5'/>
+<text x='810.0' y='73.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Gateway in the image</text>
+<text x='810.0' y='92.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>syscall ; ret</text>
+<text x='810.0' y='109.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>~18 000 passes</text>
+<rect x='685' y='205' width='250' height='90' rx='10' fill='#131c2e' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='810.0' y='246.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Kernel</text>
+<text x='810.0' y='265.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>same numbers as the live ntdll</text>
+<rect x='355' y='205' width='250' height='90' rx='10' fill='#131c2e' stroke='#fbbf24' stroke-width='1.5'/>
+<text x='480.0' y='246.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Back into the VM</text>
+<text x='480.0' y='265.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>not into a native caller</text>
+<rect x='25' y='205' width='250' height='90' rx='10' fill='#131c2e' stroke='#f87171' stroke-width='1.5' stroke-dasharray='6 4'/>
+<text x='150.0' y='246.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Hooks on ntdll exports</text>
+<text x='150.0' y='265.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>never called by this path</text>
+<path d='M275 85 L355 85' fill='none' stroke='#38bdf8' stroke-width='1.8' marker-end='url(#a1)'/>
+<text x='315' y='75' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#38bdf8' text-anchor='middle'>numbers</text>
+<path d='M605 85 L685 85' fill='none' stroke='#fbbf24' stroke-width='1.8' marker-end='url(#a2)'/>
+<text x='645' y='75' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#fbbf24' text-anchor='middle'>jmp</text>
+<path d='M810 140 L810 205' fill='none' stroke='#34d399' stroke-width='1.8' marker-end='url(#a3)'/>
+<text x='822' y='177' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#34d399' text-anchor='start'>syscall</text>
+<path d='M685 250 L605 250' fill='none' stroke='#93a4bf' stroke-width='1.8' marker-end='url(#a0)'/>
+<text x='645' y='240' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#93a4bf' text-anchor='middle'>ret</text>
+<path d='M480 205 L480 140' fill='none' stroke='#fbbf24' stroke-width='1.8' marker-end='url(#a2)'/>
+<text x='492' y='177' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#fbbf24' text-anchor='start'>continue</text>
+<text x='25' y='320' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='start'>14 more calls come from blocks generated at run time, which rebuild the number by arithmetic.</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 382' width='960' height='382' role='img' aria-label='The dispatch loop: the 16-bit word is un-masked with its own position, then looked up in a table'>
+<defs><marker id='a0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#93a4bf'/></marker><marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#38bdf8'/></marker><marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#fbbf24'/></marker><marker id='a3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#34d399'/></marker><marker id='a4' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#f87171'/></marker></defs>
+<rect width='960' height='382' rx='14' fill='#0b1220'/>
+<rect x='24' y='20' width='5' height='22' rx='2' fill='#38bdf8'/>
+<text x='40' y='38' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf7'>Anatomy of one VM dispatch</text>
+<line x1='24' y1='52' x2='936' y2='52' stroke='#2b3a55'/>
+<g transform='translate(0,52)'>
+<rect x='25' y='60' width='170' height='90' rx='10' fill='#131c2e' stroke='#38bdf8' stroke-width='1.5'/>
+<text x='110.0' y='93.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Fetch</text>
+<text x='110.0' y='112.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>16-bit word at ip</text>
+<text x='110.0' y='129.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>pos = ip - base</text>
+<rect x='245' y='60' width='210' height='90' rx='10' fill='#131c2e' stroke='#fbbf24' stroke-width='1.5'/>
+<text x='350.0' y='101.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Un-mask</text>
+<text x='350.0' y='120.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>index = word - (K1 ^ pos)</text>
+<rect x='505' y='60' width='200' height='90' rx='10' fill='#131c2e' stroke='#fbbf24' stroke-width='1.5'/>
+<text x='605.0' y='93.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Look up</text>
+<text x='605.0' y='112.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>TABLE[index] ^ K2</text>
+<text x='605.0' y='129.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>+ image base</text>
+<rect x='755' y='60' width='180' height='90' rx='10' fill='#131c2e' stroke='#34d399' stroke-width='1.5'/>
+<text x='845.0' y='93.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Handler</text>
+<text x='845.0' y='112.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>stack operation</text>
+<text x='845.0' y='129.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>advances ip</text>
+<path d='M195 105 L245 105' fill='none' stroke='#38bdf8' stroke-width='1.8' marker-end='url(#a1)'/>
+<path d='M455 105 L505 105' fill='none' stroke='#38bdf8' stroke-width='1.8' marker-end='url(#a1)'/>
+<path d='M705 105 L755 105' fill='none' stroke='#38bdf8' stroke-width='1.8' marker-end='url(#a1)'/>
+<path d='M845 150 L845 200 L110 200 L110 150' fill='none' stroke='#93a4bf' stroke-width='1.8' marker-end='url(#a0)'/>
+<text x='478' y='192' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#93a4bf' text-anchor='middle'>next dispatch: unconditional jump through the table</text>
+<text x='25' y='36' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='13' fill='#93a4bf' text-anchor='start'>Same word at two positions = two different handlers</text>
+<text x='25' y='234' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#38bdf8' text-anchor='start' font-weight='700'>VM state</text>
+<text x='160' y='234' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#e6edf7' text-anchor='start'>ip, code base, frame; VM stack = native stack</text>
+<text x='25' y='256' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#38bdf8' text-anchor='start' font-weight='700'>Operations</text>
+<text x='160' y='256' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#e6edf7' text-anchor='start'>xor and or add shift dup swap drop push load store select jmp</text>
+<text x='25' y='278' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#38bdf8' text-anchor='start' font-weight='700'>Branches</text>
+<text x='160' y='278' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#e6edf7' text-anchor='start'>no conditional jump: push both targets, select, jmp</text>
+<text x='25' y='300' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#38bdf8' text-anchor='start' font-weight='700'>Copies</text>
+<text x='160' y='300' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#e6edf7' text-anchor='start'>several code addresses per operation</text>
+</g>
+</svg>

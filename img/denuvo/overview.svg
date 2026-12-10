@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 572' width='960' height='572' role='img' aria-label='Who talks to whom: protector, title, analytics SDK, platform client and servers'>
+<defs><marker id='a0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#93a4bf'/></marker><marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#38bdf8'/></marker><marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#fbbf24'/></marker><marker id='a3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#34d399'/></marker><marker id='a4' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#f87171'/></marker></defs>
+<rect width='960' height='572' rx='14' fill='#0b1220'/>
+<rect x='24' y='20' width='5' height='22' rx='2' fill='#38bdf8'/>
+<text x='40' y='38' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf7'>Who talks to whom</text>
+<line x1='24' y1='52' x2='936' y2='52' stroke='#2b3a55'/>
+<g transform='translate(0,52)'>
+<rect x='20' y='20' width='600' height='480' rx='14' fill='none' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='40' y='46' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='13' fill='#93a4bf' text-anchor='start' font-weight='700'>Title process</text>
+<rect x='45' y='65' width='250' height='130' rx='10' fill='#131c2e' stroke='#38bdf8' stroke-width='1.5'/>
+<text x='170.0' y='101.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Protector (4 VMs)</text>
+<text x='170.0' y='120.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>direct system calls</text>
+<text x='170.0' y='137.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>debugger and CPU probes</text>
+<text x='170.0' y='154.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>SHA-256 of 108 files</text>
+<text x='170.0' y='171.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>hardware identity</text>
+<rect x='345' y='65' width='250' height='130' rx='10' fill='#131c2e' stroke='#fbbf24' stroke-width='1.5'/>
+<text x='470.0' y='101.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Document</text>
+<text x='470.0' y='120.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>~8 KB, one page</text>
+<text x='470.0' y='137.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>masked byte by byte</text>
+<text x='470.0' y='154.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>copied and extended</text>
+<text x='470.0' y='171.0' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>no send seen</text>
+<rect x='45' y='255' width='550' height='90' rx='10' fill='#131c2e' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='320.0' y='296.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Title code</text>
+<text x='320.0' y='315.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>platform init, login, report batches, WebSocket gateway</text>
+<rect x='45' y='385' width='550' height='90' rx='10' fill='#131c2e' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='320.0' y='426.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Third-party analytics SDK</text>
+<text x='320.0' y='445.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>linked into the title, independent of the protector</text>
+<rect x='680' y='65' width='255' height='90' rx='10' fill='#131c2e' stroke='#34d399' stroke-width='1.5'/>
+<text x='807.5' y='106.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Platform client (Steam)</text>
+<text x='807.5' y='125.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>local pipes: init, user id, ticket</text>
+<rect x='680' y='255' width='255' height='90' rx='10' fill='#131c2e' stroke='#34d399' stroke-width='1.5'/>
+<text x='807.5' y='296.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Title servers</text>
+<text x='807.5' y='315.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>HTTPS + the game's own TLS 1.2</text>
+<rect x='680' y='385' width='255' height='90' rx='10' fill='#131c2e' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='807.5' y='426.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='15' fill='#e6edf7' text-anchor='middle' font-weight='700'>Analytics service</text>
+<text x='807.5' y='445.5' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12.5' fill='#93a4bf' text-anchor='middle'>one request, ~1.5 KB</text>
+<path d='M295 130 L345 130' fill='none' stroke='#38bdf8' stroke-width='1.8' marker-end='url(#a1)'/>
+<text x='320' y='120' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#38bdf8' text-anchor='middle'>writes</text>
+<path d='M595 280 L680 110' fill='none' stroke='#34d399' stroke-width='1.8' marker-end='url(#a3)'/>
+<text x='668' y='200' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#34d399' text-anchor='start'>init, ticket</text>
+<path d='M595 300 L680 300' fill='none' stroke='#34d399' stroke-width='1.8' marker-end='url(#a3)'/>
+<text x='637' y='290' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#34d399' text-anchor='middle'>login + ticket</text>
+<path d='M595 430 L680 430' fill='none' stroke='#93a4bf' stroke-width='1.8' marker-end='url(#a0)'/>
+<text x='637' y='420' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#93a4bf' text-anchor='middle'>device data</text>
+<path d='M170 255 L170 195' fill='none' stroke='#93a4bf' stroke-width='1.8' marker-end='url(#a0)'/>
+<text x='182' y='230' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='12' fill='#93a4bf' text-anchor='start'>calls into the VMs</text>
+</g>
+</svg>
